@@ -1,0 +1,10 @@
+-------------------------------------
+| Tool Version : Vivado v.2025.2
+| Date         : Tue Dec 15 15:04:24 2026
+| Host         : ransara-ROG-Strix-G614JV-G614JV
+| Design       : checkpoint_synthesized
+| Device       : xc7z010-clg400-1--
+-------------------------------------
+
+For more information on clockInfo.txt clock routing debug file see https://support.xilinx.com/s/article/000035660?language=en_US
+

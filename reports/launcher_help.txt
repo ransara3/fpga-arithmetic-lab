@@ -1,0 +1,19 @@
+usage: analysis_driver.py [-h] --vivado VIVADO
+                          [--architecture {all,multiplier_shift_add,multiplier_radix4,divider_restoring,divider_two_step,matrix_multiplier}]
+                          [--configuration {default}]
+                          [--clock-period CLOCK_PERIOD] [--synthesis-only]
+                          [--skip-simulation]
+
+Launch isolated Vivado processes, preserve logs, and reuse original self-
+checking TBs.
+
+options:
+  -h, --help            show this help message and exit
+  --vivado VIVADO
+  --architecture {all,multiplier_shift_add,multiplier_radix4,divider_restoring,divider_two_step,matrix_multiplier}
+  --configuration {default}
+                        Only verified hardware configuration; runtime modes
+                        are simulated
+  --clock-period CLOCK_PERIOD
+  --synthesis-only
+  --skip-simulation

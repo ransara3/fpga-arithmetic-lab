@@ -1,0 +1,37 @@
+digraph architecture {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.5", fontname="DejaVu Sans", label="multiplier_shift_add — clocked control flow (no explicit FSM)", labelloc=t, fontsize=18];
+node [shape=box, style="rounded,filled", fillcolor="#e9f2fc", color="#305b80", fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#42566a"];
+"edge" [label="Each rising edge", shape=oval];
+"reset" [label="reset?", shape=diamond];
+"clear" [label="Clear all RTL storage and outputs", shape=box];
+"normal" [label="done <= 0 by default", shape=box];
+"idle" [label="!busy?", shape=diamond];
+"start" [label="start?", shape=diamond];
+"accept" [label="busy <= 1; latch mode/size and operands\nzero working accumulators/counters", shape=box];
+"wait" [label="Hold storage and outputs", shape=box];
+"invalid" [label="selected_width == 0?", shape=diamond];
+"bad" [label="busy <= 0; done <= 1\nresult <= 0", shape=box];
+"end" [label="End edge; wait for next rising edge", shape=oval];
+"edge" -> "reset" [label=""];
+"reset" -> "clear" [label="yes"];
+"clear" -> "end" [label=""];
+"reset" -> "normal" [label="no"];
+"normal" -> "idle" [label=""];
+"idle" -> "start" [label="yes"];
+"start" -> "accept" [label="yes"];
+"accept" -> "end" [label=""];
+"idle" -> "invalid" [label="no"];
+"invalid" -> "bad" [label="yes"];
+"bad" -> "end" [label=""];
+"wait" -> "end" [label=""];
+"start" -> "wait" [label="no"];
+"work" [label="accumulator <= next_accumulator\nmultiplicand_shift <<= 1\nmultiplier_shift >>= 1; iteration_count += 1", shape=box];
+"invalid" -> "work" [label="no"];
+"last" [label="iteration_count == selected_width - 1?\n(test uses pre-edge count)", shape=diamond];
+"work" -> "last" [label=""];
+"last" -> "end" [label="no"];
+"done" [label="Publish NEXT arithmetic results\nbusy <= 0; done <= 1", shape=box];
+"last" -> "done" [label="yes"];
+"done" -> "end" [label=""];
+}

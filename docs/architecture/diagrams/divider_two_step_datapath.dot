@@ -1,0 +1,33 @@
+digraph architecture {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.5", fontname="DejaVu Sans", label="divider_two_step — RTL datapath (logical grouping; not a mapped netlist)", labelloc=t, fontsize=18];
+node [shape=box, style="rounded,filled", fillcolor="#e9f2fc", color="#305b80", fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#42566a"];
+"in" [label="dividend[127:0], divisor[127:0], mode[2:0]", shape=box];
+"mask" [label="mask_operand + decode_width\nacceptance only", shape=box];
+"d" [label="divisor_latched[127:0]", shape=box];
+"ds" [label="dividend_shift[127:0]\nMSB aligned on load; left shift 2", shape=box];
+"r" [label="remainder_register[128:0]\nzero on acceptance", shape=box];
+"q" [label="partial_quotient[127:0]\nzero on acceptance", shape=box];
+"s1" [label="First combinational restoring step\ntrial_remainder = {R[127:0], dividend_shift[127]}\nsubtraction_decision = trial >= {0,D}\nnext_remainder = decision ? trial-D : trial\nnext_partial_quotient = {Q[126:0], decision}", shape=box];
+"out" [label="quotient[127:0], remainder[127:0], divide_by_zero\nupdate only at completion; remainder uses low 128 bits", shape=box];
+"exc" [label="dividend_latched[127:0], quotient_mask[127:0]\ninvalid: outputs 0, flag 0\nzero divisor: quotient mask, original dividend, flag 1", shape=box];
+"ctrl" [label="selected_width[7:0], iteration_count[7:0], busy\ninvalid before zero before arithmetic; done pulse\nmode_latched[2:0] written, unused", shape=box];
+"in" -> "mask" [label=""];
+"mask" -> "d" [label="D"];
+"mask" -> "ds" [label="align masked dividend"];
+"mask" -> "exc" [label=""];
+"mask" -> "ctrl" [label="width"];
+"r" -> "s1" [label="R"];
+"q" -> "s1" [label="Q"];
+"d" -> "s1" [label="D"];
+"ds" -> "s1" [label="bit 127"];
+"s2" [label="Second combinational restoring step (NO interstage register)\ntrial_remainder_second = {next_remainder[127:0], bit 126}\nsecond compare, conditional subtract and quotient append", shape=box];
+"s1" -> "s2" [label="next_remainder, next_partial_quotient"];
+"ds" -> "s2" [label="bit 126"];
+"d" -> "s2" [label="D"];
+"s2" -> "r" [label="working edge"];
+"s2" -> "q" [label="working edge"];
+"s2" -> "out" [label="terminal edge"];
+"exc" -> "out" [label="exception completion"];
+"ctrl" -> "out" [label="completion enable", style=dashed];
+}

@@ -1,0 +1,38 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+.matplotlib/
+
+# Generated Vivado projects, simulation output and local workspaces
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/utils_1/
+*.jou
+*.log
+*.pb
+*.wdb
+*.wcfg
+*.dcp
+*.bit
+*.xsa
+*.str
+/NA/
+/demo/build/
+
+# Reproducible analysis working files; curated results remain in reports/summary
+/reports/runs/
+/reports/python_dependencies.log
+
+# Local editor settings and credentials
+.vscode/
+.idea/
+.env
+.env.*
+*.pem
+*.key

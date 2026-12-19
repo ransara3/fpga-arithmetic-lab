@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "errors": [],
+  "architectures": [
+    "multiplier_shift_add",
+    "multiplier_radix4",
+    "divider_restoring",
+    "divider_two_step",
+    "matrix_multiplier"
+  ],
+  "note": "Artifact and extraction validation; successful routing does not imply timing closure. Boundary ports remain implicit OOC ports."
+}

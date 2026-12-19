@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "pinned_report_run": "20261215_164110_319385",
+  "rtl_and_original_testbench_manifest_hashes_match": true,
+  "manifest_source_and_analysis_files_unchanged": true,
+  "source_sha256": {
+    "rtl/divider_restoring.v": "9cf067e3ca0b5beefc8013194fe57b0f205e2b10ba7c28a614febec5f9430447",
+    "rtl/multiplier_radix4.v": "971e108e926746d0d1d14c9204991848a4a25d162bc0beedc233a1ebc85d1163",
+    "rtl/multiplier_shift_add.v": "6e6bc7bafdc6e4a66a0a54f025523c3a37332ebadbabb751c211a75e71b449bd",
+    "rtl/divider_two_step.v": "736101b9cda40bffb6e733265e12a3c15335722d43ff934ca4b467e7c64ef0e4",
+    "rtl/matrix_multiplier.v": "cc49e49921e62acc102210b73bdfc9f17e826703ef6a6b24c6bf90b71ab38cd6"
+  },
+  "simulation": "Icarus Verilog 12.0, isolated temporary work directory; no synthesis or implementation run",
+  "simulation_compile_stderr": "",
+  "numerical_checks": [
+    "13*11: every internal cycle for shift-add (8 clocks) and radix-4 (4 clocks)",
+    "173/13: every internal cycle for restoring (8 clocks) and two-step (4 clocks)",
+    "3x3 matrix: all 9 edges, products, sums, row/k, stores and 9 asynchronous reads",
+    "All scalar width latencies 8/16/32/64/128; mode/operands/start changed while busy",
+    "Valid 8-bit masked divisor zero; invalid scalar mode precedence and result hold on acceptance",
+    "Invalid matrix size preserves C; out-of-range reads; busy loads ignored",
+    "5x5 and 7x7 compute latencies with mode changes while busy"
+  ],
+  "existing_normal_latency_records_checked": 112,
+  "declared_ports_checked": {
+    "multiplier_shift_add": 9,
+    "multiplier_radix4": 9,
+    "divider_restoring": 11,
+    "divider_two_step": 11,
+    "matrix_multiplier": 12
+  },
+  "rendered_diagrams_verified": [
+    "divider_restoring_control",
+    "divider_restoring_datapath",
+    "divider_two_step_control",
+    "divider_two_step_datapath",
+    "matrix_multiplier_control",
+    "matrix_multiplier_datapath",
+    "multiplier_radix4_control",
+    "multiplier_radix4_datapath",
+    "multiplier_shift_add_control",
+    "multiplier_shift_add_datapath"
+  ],
+  "diagram_semantic_review": {
+    "all_controls": "Reviewed against clocked always block: reset > idle acceptance > invalid > exceptions/arithmetic; terminal tests use old counters; boxes are branch actions, not states.",
+    "multiplier_shift_add": "One-bit selection, 256-bit adder/feedback and shifts, separate completed product.",
+    "multiplier_radix4": "2-bit unsigned case 0/M/2M/3M, 258-bit arithmetic, no Booth states or interstage registers.",
+    "divider_restoring": "MSB-aligned dividend, one 129-bit compare/conditional subtract, quotient append, exception result source.",
+    "divider_two_step": "Second combinational step depends on first, consumes bit126; no interstage clocked storage; count/shift by2.",
+    "matrix_multiplier": "Seven generated column lanes, common A broadcast/shared k, per-column B selection, simultaneous row stores, final term included, asynchronous read and fixed stride7."
+  },
+  "limitations": [
+    "Simulation verifies documented examples and selected branch/latency properties, not formal equivalence or a new complete regression.",
+    "Diagram rendering/link/port checks are automated; semantic accuracy also relies on source review, not automatic circuit equivalence.",
+    "No netlist attribution experiment; exact LUT savings per source expression remain uncertain.",
+    "Existing OOC timing omits external I/O delays; Fmax values are estimates, and two-step/matrix miss 100MHz setup."
+  ]
+}

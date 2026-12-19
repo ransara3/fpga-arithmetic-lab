@@ -1,0 +1,37 @@
+digraph architecture {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.5", fontname="DejaVu Sans", label="matrix_multiplier — RTL datapath (logical grouping; not a mapped netlist)", labelloc=t, fontsize=18];
+node [shape=box, style="rounded,filled", fillcolor="#e9f2fc", color="#305b80", fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#42566a"];
+"load" [label="load_en, load_matrix_b, load_index, load_data\nidle only; start has priority; index < 49", shape=box];
+"a" [label="matrix_a[0:48] x 8 bits", shape=box];
+"b" [label="matrix_b[0:48] x 8 bits", shape=box];
+"addr" [label="index7(row,column) = 7*row+column\ncurrent_row[2:0], dot_product_index[2:0]", shape=box];
+"amux" [label="Select A[current_row,k]\nshared value broadcast to 7 lanes", shape=box];
+"bmux" [label="Select B[k,j] for each j=0..6", shape=box];
+"prod" [label="7 combinational lanes: lane_product[j][15:0]\nCOLUMN < matrix_size ? multiply_shift_add(A,B) : 0\nfunction unrolls 8 conditional additions; no bit-cycle counter", shape=box];
+"sum" [label="7 x 19-bit additions\nlane_accumulator[j] + zero-extended lane_product[j]", shape=box];
+"acc" [label="lane_accumulator[0:6] x 19 bits\nnonfinal k: capture sum\nfinal k: clear active lanes", shape=box];
+"c" [label="matrix_c[0:48] x 19 bits\nfinal k: store all active columns of current row", shape=box];
+"read" [label="read_data[18:0] asynchronous mux\nread_index < 49 ? matrix_c[read_index] : 0", shape=box];
+"ctrl" [label="size_mode -> matrix_size[2:0] on start\ncurrent_row, dot_product_index, busy, done\nsize_mode_latched written, unused", shape=box];
+"load" -> "a" [label="A write"];
+"load" -> "b" [label="B write"];
+"a" -> "amux" [label=""];
+"b" -> "bmux" [label=""];
+"addr" -> "amux" [label="index7(row,k)"];
+"addr" -> "bmux" [label="index7(k,j)"];
+"amux" -> "prod" [label="A broadcast"];
+"bmux" -> "prod" [label="7 B values"];
+"prod" -> "sum" [label=""];
+"acc" -> "sum" [label="feedback"];
+"sum" -> "acc" [label="nonfinal k"];
+"sum" -> "c" [label="final k: C[index7(row,j)]"];
+"c" -> "read" [label=""];
+"ctrl" -> "addr" [label="counter updates", style=dashed];
+"ctrl" -> "prod" [label="active column gating", style=dashed];
+"ctrl" -> "c" [label="row-store enable", style=dashed];
+"ctrl" -> "acc" [label="clear / accumulate", style=dashed];
+"aliases" [label="first_lane_product = lane_product[0]\nfirst_lane_accumulator = lane_accumulator[0]\nwire aliases; no extra lane or register", shape=box, fillcolor="#fff4d9"];
+"prod" -> "aliases" [label="wire alias", style=dashed];
+"acc" -> "aliases" [label="wire alias", style=dashed];
+}

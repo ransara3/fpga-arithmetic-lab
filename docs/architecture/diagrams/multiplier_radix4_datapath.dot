@@ -1,0 +1,26 @@
+digraph architecture {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.5", fontname="DejaVu Sans", label="multiplier_radix4 — RTL datapath (logical grouping; not a mapped netlist)", labelloc=t, fontsize=18];
+node [shape=box, style="rounded,filled", fillcolor="#e9f2fc", color="#305b80", fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#42566a"];
+"in" [label="operand_a[127:0], operand_b[127:0], mode[2:0]", shape=box];
+"mask" [label="mask_operand + decode_width\nacceptance only", shape=box];
+"m" [label="multiplicand_shift[257:0]\nleft shift 2 per working edge", shape=box];
+"b" [label="multiplier_shift[127:0]\nright shift 2 per working edge", shape=box];
+"sel" [label="selected_partial_product[257:0]\ncase bits: 0, M, M<<1, M+(M<<1)", shape=box];
+"add" [label="next_accumulator[257:0]\naccumulator + selected_partial_product", shape=box];
+"acc" [label="accumulator[257:0]\nzero on acceptance", shape=box];
+"out" [label="product[255:0]\ncapture next_accumulator[255:0] only at completion", shape=box];
+"ctrl" [label="selected_width[7:0], iteration_count[7:0], busy\nterminal test; done pulse\nmode_latched[2:0] written, unused", shape=box];
+"in" -> "mask" [label=""];
+"mask" -> "m" [label="zero extend A; load"];
+"mask" -> "b" [label="load B"];
+"mask" -> "ctrl" [label="width"];
+"m" -> "sel" [label="M"];
+"b" -> "sel" [label="current_multiplier_bits"];
+"sel" -> "add" [label=""];
+"acc" -> "add" [label="feedback"];
+"add" -> "acc" [label="each working edge"];
+"add" -> "out" [label="final edge"];
+"ctrl" -> "out" [label="completion enable", style=dashed];
+"ctrl" -> "acc" [label="work enable / initialization", style=dashed];
+}

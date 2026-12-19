@@ -1,0 +1,6 @@
+state,stage,reason,architecture,synthesis_status,placement_status,routing_status,simulation_status
+success,complete,OOC placement and routing complete; inspect timing and DRC separately,multiplier_shift_add,success,success,success,success
+success,complete,OOC placement and routing complete; inspect timing and DRC separately,multiplier_radix4,success,success,success,success
+success,complete,OOC placement and routing complete; inspect timing and DRC separately,divider_restoring,success,success,success,success
+success,complete,OOC placement and routing complete; inspect timing and DRC separately,divider_two_step,success,success,success,success
+success,complete,OOC placement and routing complete; inspect timing and DRC separately,matrix_multiplier,success,success,success,success
